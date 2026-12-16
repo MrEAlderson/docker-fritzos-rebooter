@@ -58,10 +58,13 @@ docker run -e "FRITZ_USER=myUserName" -e "FRITZ_PW=password" marcel1199/fritzos-
 | FRITZ_IPS     | 192.168.178.1                | IPs of FritzOs Devices you want to reboot, also separated by ` \|`       |
 | FRITZ_USER    | admin                        | Username of your FritzOs Device Account                                  |
 | FRITZ_PW      | FritzBoxUserPassword         | Password of your FritzOs Device Account                                  |
-| LOGGING       | true                         | Print logs to stdout, visible with `docker logs` (no log files are written) |
-| *(startup)*   | always                       | On start, authentication is checked for every IP (without rebooting) and `SUCCESS`/`FAILED` is logged when `LOGGING=true` |
 | RUN_ON_START  | false                        | Set to `true` to reboot the devices immediately when the container starts. Every container start triggers a reboot, including restarts after a Docker host reboot or update |
 | TZ            | UTC                          | You can set you local Timezone like `Europe/Berlin`                      |
+
+## Logging and startup check
+Logs are always written to stdout, so you can read them with `docker logs`. No log files are created.
+
+On every start, the container checks authentication for every IP in `FRITZ_IPS` (without rebooting anything) and logs `SUCCESS` or `FAILED` for each device.
 
 # Additional Links
 * http://fritz.box:49000/tr64desc.xml
