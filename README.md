@@ -12,7 +12,9 @@
 # Introduction
 Git-Repository to build [Docker Container](https://www.docker.com/) for rebooting FritzOs Devices like FritzBox or FritzRepeater. The Implementation is inspired by https://github.com/nicoh88/cron_fritzos-reboot.
 
-This Docker Container use TR-064 protocol and should work with all FritzOs versions that support TR-064 (6.x up to the current 8.x), including FritzRepeaters. TR-064 ("Allow access for applications") must be enabled on the device, and the user needs the permission to change settings. The image is based on `alpine:latest` and runs only busybox `crond` as PID 1.
+This project is based on [QuadStingray/docker-fritzos-rebooter](https://github.com/QuadStingray/docker-fritzos-rebooter).
+
+This Docker Container use TR-064 protocol and should work with all FritzOs versions that support TR-064 (6.x up to the current 8.x), including FritzRepeaters. TR-064 ("Allow access for applications") must be enabled on the device, and the user needs the permission to change settings. The image is based on `alpine:latest` and runs only busybox `crond` as PID 1. The image on Docker Hub is rebuilt and published automatically every month, so it always includes the latest Alpine and package updates.
 
 
 ## Contributing
@@ -32,20 +34,20 @@ If that recommendations do not help then [report your issue](https://github.com/
 # Getting started
 ## Installation
 Automated builds of the image are available on
-[Dockerhub](https://hub.docker.com/r/quadstingray/fritzos-rebooter/)
+[Dockerhub](https://hub.docker.com/r/marcel1199/fritzos-rebooter/)
 
 ```bash
-docker pull quadstingray/fritzos-rebooter:1.0.1
+docker pull marcel1199/fritzos-rebooter:latest
 ```
 
 Alternatively you can build the image yourself.
 ```bash
-docker build . --tag 'quadstingray/fritzos-rebooter:dev';
+docker build . --tag 'marcel1199/fritzos-rebooter:dev';
 ```
 
 ## Quickstart
 ```bash
-docker run -e "FRITZ_USER=myUserName" -e "FRITZ_PW=password" quadstingray/fritzos-rebooter:1.0.1
+docker run -e "FRITZ_USER=myUserName" -e "FRITZ_PW=password" marcel1199/fritzos-rebooter:latest
 ```
 
 ## Environment Variables
@@ -65,3 +67,8 @@ docker run -e "FRITZ_USER=myUserName" -e "FRITZ_PW=password" quadstingray/fritzo
 * http://fritz.box:49000/tr64desc.xml
 * https://wiki.fhem.de/wiki/FRITZBOX#TR-064
 * https://avm.de/service/schnittstellen/
+
+# Maintainers
+All changes of this fork have been written 100% by an AI (apart from this passage).
+I take absolutely no ownership of this code, the ownership is held by the people from whom Claude's Sonnet 5.5 Model was trained on.
+Please contant [anthropic](https://www.anthropic.com/) for further questions, since they are the only ones who could realistically name them.
