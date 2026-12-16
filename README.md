@@ -12,7 +12,7 @@
 # Introduction
 Git-Repository to build [Docker Container](https://www.docker.com/) for rebooting FritzOs Devices like FritzBox or FritzRepeater. The Implementation is inspired by https://github.com/nicoh88/cron_fritzos-reboot.
 
-This Docker Container use TR-064 protocol and should work with FritzOs greater than 6.x.
+This Docker Container use TR-064 protocol and should work with all FritzOs versions that support TR-064 (6.x up to the current 8.x), including FritzRepeaters. TR-064 ("Allow access for applications") must be enabled on the device, and the user needs the permission to change settings. The image is based on `alpine:latest` and runs only busybox `crond` as PID 1.
 
 
 ## Contributing
@@ -56,7 +56,9 @@ docker run -e "FRITZ_USER=myUserName" -e "FRITZ_PW=password" quadstingray/fritzo
 | FRITZ_IPS     | 192.168.178.1                | IPs of FritzOs Devices you want to reboot, also separated by ` \|`       |
 | FRITZ_USER    | admin                        | Username of your FritzOs Device Account                                  |
 | FRITZ_PW      | FritzBoxUserPassword         | Password of your FritzOs Device Account                                  |
-| LOGGING       | true                         | Enable Logging to `/var/log/fritzbox/`                                   |
+| LOGGING       | true                         | Print logs to stdout, visible with `docker logs` (no log files are written) |
+| *(startup)*   | always                       | On start, authentication is checked for every IP (without rebooting) and `SUCCESS`/`FAILED` is logged when `LOGGING=true` |
+| RUN_ON_START  | false                        | Set to `true` to reboot the devices immediately when the container starts. Every container start triggers a reboot, including restarts after a Docker host reboot or update |
 | TZ            | UTC                          | You can set you local Timezone like `Europe/Berlin`                      |
 
 # Additional Links
