@@ -20,7 +20,7 @@ for ip in $FRITZ_IPS; do
     -d "$body")
   case "$code" in
     200) echo "Auth check $ip: SUCCESS" ;;
-    401) echo "Auth check $ip: FAILED - login rejected (HTTP 401). Check FRITZ_USER/FRITZ_PW and the user's permissions."; failed=1 ;;
+    401) echo "Auth check $ip: FAILED - login rejected (HTTP 401). Check FRITZ_USER/FRITZ_PW and the user's permissions. NOTE: FRITZ!Repeaters may not support custom users, see https://www.home-assistant.io/integrations/fritz/#fritzrepeater"; failed=1 ;;
     000) echo "Auth check $ip: FAILED - device not reachable or timed out. Check the IP and that TR-064 is enabled."; failed=1 ;;
     *)   echo "Auth check $ip: FAILED - unexpected HTTP status $code."; failed=1 ;;
   esac

@@ -22,6 +22,6 @@ for ip in $FRITZ_IPS; do
   if [ "$code" = "200" ]; then
     echo "Reboot triggered for $ip"
   else
-    echo "Reboot FAILED for $ip (HTTP status: $code). Check IP, credentials and that TR-064 is enabled."
+    echo "Reboot FAILED for $ip (HTTP status: $code). Check IP, credentials and that TR-064 is enabled. NOTE: FRITZ!Repeaters may not support custom users, see https://www.home-assistant.io/integrations/fritz/#fritzrepeater"
   fi
 done
